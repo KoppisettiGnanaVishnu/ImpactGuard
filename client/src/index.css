@@ -1,0 +1,81 @@
+:root {
+  --ink: #14211f;
+  --muted: #566663;
+  --line: #cfd9d6;
+  --side: #e9f0ee;
+  --accent: #0b6b5d;
+  --red: #a92a1f;
+  --amber: #865300;
+  --green: #17693a;
+  --mono: ui-monospace, Menlo, Consolas, monospace;
+  color: var(--ink);
+  background: #fff;
+  font: 16px/1.5 system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+h1, h2, h3, h4, p, ul { margin: 0; }
+h1 { font-size: 1.35rem; }
+h2 { font-size: 1.6rem; line-height: 1.25; }
+h3 { font-size: 1.15rem; }
+h4 { font-size: 1.05rem; overflow-wrap: anywhere; }
+ul { list-style: none; padding: 0; }
+code { font-family: var(--mono); font-size: 0.88em; overflow-wrap: anywhere; }
+.muted { color: var(--muted); }
+
+.layout { display: grid; grid-template-columns: 260px minmax(0, 1fr); min-height: 100vh; }
+aside { display: flex; flex-direction: column; gap: 16px; padding: 24px 18px; background: var(--side); }
+aside p { font-size: 0.92rem; color: var(--muted); }
+nav { display: grid; gap: 4px; }
+main { display: flex; flex-direction: column; gap: 20px; max-width: 1120px; padding: 28px 32px 60px; }
+.page-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
+.version { font-weight: 600; color: var(--accent); }
+.columns { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 36px; align-items: start; }
+section { display: grid; gap: 14px; }
+.stack { display: grid; gap: 14px; }
+.narrow { max-width: 620px; }
+
+label { display: grid; gap: 4px; font-size: 0.92rem; font-weight: 600; }
+input, textarea, button { font: inherit; border-radius: 6px; padding: 9px 12px; min-width: 0; }
+input, textarea { width: 100%; border: 1px solid #7d8d89; color: var(--ink); background: #fff; font-weight: 400; }
+textarea { font: 0.88rem/1.55 var(--mono); resize: vertical; }
+button { justify-self: start; border: 1px solid var(--accent); background: var(--accent); color: #fff; font-weight: 600; cursor: pointer; }
+button:hover { background: #08544a; }
+button.secondary { background: #fff; color: var(--accent); }
+button.secondary:hover { background: var(--side); }
+button.nav-item { width: 100%; border-color: transparent; background: none; color: var(--ink); font-weight: 400; text-align: left; overflow-wrap: anywhere; }
+button.nav-item:hover { background: #dae5e2; }
+button.nav-item[aria-current] { background: #fff; font-weight: 700; }
+:focus-visible { outline: 3px solid #3c84ff; outline-offset: 2px; }
+.buttons { display: flex; flex-wrap: wrap; gap: 10px; }
+
+.consumers { display: grid; gap: 10px; }
+.consumers code { display: block; color: var(--muted); }
+summary { cursor: pointer; font-weight: 600; color: var(--accent); }
+details .stack { margin-top: 12px; }
+fieldset { margin: 0; padding: 0; border: 0; display: grid; gap: 6px; }
+legend { padding: 0 0 6px; font-size: 0.92rem; font-weight: 600; }
+.check { display: flex; align-items: center; gap: 8px; font-weight: 400; }
+.check input { width: 18px; height: 18px; accent-color: var(--accent); }
+
+.releases { display: grid; gap: 16px; }
+.release { display: grid; gap: 12px; padding: 18px 20px; border: 1px solid var(--line); border-radius: 8px; }
+.release-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; }
+.blocked .status, .rejected .status { color: var(--red); }
+.ready .status, .released .status { color: var(--green); }
+.outdated .status { color: var(--muted); }
+.diff { padding: 10px 14px; border-radius: 6px; background: #f4f7f6; font: 0.88rem/1.7 var(--mono); overflow-wrap: anywhere; }
+.diff .removed { color: var(--red); }
+.diff .type-changed { color: var(--amber); }
+.diff .added { color: var(--green); }
+.impact { display: grid; gap: 8px; padding-top: 12px; border-top: 1px solid var(--line); }
+.decision { display: flex; flex-wrap: wrap; gap: 10px; }
+.decision input { flex: 1 1 220px; width: auto; }
+.error { padding: 10px 14px; border-radius: 6px; background: #fcebe9; color: var(--red); }
+
+@media (max-width: 860px) {
+  .layout, .columns { grid-template-columns: minmax(0, 1fr); }
+  .layout { min-height: 0; }
+  main { padding: 24px 18px 48px; }
+}
